@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Academy | Online Learning for Matric, FSc, O & A Levels</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #0A2540;
+            --secondary: #635BFF;
+            --accent: #00D4B2;
+            --text-dark: #2A3B50;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .logo span { color: var(--accent); }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--secondary); }
+        .btn-join {
+            background: var(--secondary);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1A365D 100%);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .cta-group .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            display: inline-block;
+        }
+        .btn-primary { background: var(--accent); color: var(--primary); }
+        .btn-secondary { border: 2px solid var(--white); color: var(--white); }
+
+        /* Program Cards Section */
+        .programs {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: var(--primary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { margin-bottom: 15px; color: var(--primary); }
+        .card ul { list-style: none; margin-bottom: 20px; }
+        .card ul li { margin-bottom: 8px; font-size: 14px; color: #555; }
+        .card ul li i { color: var(--accent); margin-right: 8px; }
+
+        /* Pricing & Checkout Section */
+        .payment-section {
+            background: #EFF6FF;
+            padding: 60px 20px;
+        }
+        .payment-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        @media(max-width: 768px) {
+            .payment-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 32px; }
+        }
+
+        /* Interactive Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary);
+        }
+
+        /* Payment Icons styling */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .method-box {
+            border: 2px solid #E2E8F0;
+            padding: 10px;
+            border-radius: 8px;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .method-box.active, .method-box:hover {
+            border-color: var(--secondary);
+            background: #F1F0FF;
+            color: var(--secondary);
+        }
+        
+        .submit-btn {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .submit-btn:hover { background: #4F46E5; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Apex<span>Academy</span></div>
+            <nav class="nav-links">
+                <a href="#programs">Courses</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#payment" class="btn-join">Enroll Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Smartest Way to Excel in Your Exams</h1>
+            <p>Live interactive classes, expert Pakistani & Foreign qualified instructors, and comprehensive test sessions for Matric, FSc, O Levels & A Levels.</p>
+            <div class="cta-group">
+                <a href="#payment" class="btn btn-primary">Start 3-Day Free Trial</a>
+                <a href="#programs" class="btn btn-secondary">Explore Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="programs" id="programs">
+        <h2 class="section-title">Choose Your Academic Track</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>O Levels (CIE)</h3>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i>All Compulsories & Electives</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Past Paper Topical Marathons</li>
+                    <li><i class="fa-solid fa-circle-check"></i>24/7 Doubt-Solving Portal</li>
+                </ul>
+                <p><strong>PKR 4,500</strong> / month / subject</p>
+            </div>
+            <div class="card">
+                <h3>A Levels (CIE)</h3>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i>Pre-Med, Pre-Eng, Commerce tracks</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Mock Exams & Grading Feedback</li>
+                    <li><i class="fa-solid fa-circle-check"></i>University Admission Guidance</li>
+                </ul>
+                <p><strong>PKR 6,000</strong> / month / subject</p>
+            </div>
+            <div class="card">
+                <h3>Matric / Intermediate</h3>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i>FBISE, Punjab & Sindh Boards</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Rote-learning elimination methods</li>
+                    <li><i class="fa-solid fa-circle-check"></i>Objective & Subjective Test series</li>
+                </ul>
+                <p><strong>PKR 2,500</strong> / month / subject</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-section" id="payment">
+        <h2 class="section-title">Secure Student Enrollment</h2>
+        <div class="payment-container">
+            
+            <div>
+                <h3 style="margin-bottom: 20px; color: var(--primary);"><i class="fa-solid fa-user-plus"></i> 1. Student Information</h3>
+                <form id="enrollmentForm">
+                    <div class="form-group">
+                        <label>Student Full Name</label>
+                        <input type="text" placeholder="e.g., Ali Ahmed" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parent/Guardian Whatsapp Number</label>
+                        <input type="tel" placeholder="e.g., 03001234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Academic Board</label>
+                        <select required>
+                            <option value="">-- Choose Option --</option>
+                            <option value="olevel">O Level (Cambridge)</option>
+                            <option value="alevel">A Level (Cambridge)</option>
+                            <option value="matric">Matric (Local Board)</option>
+                            <option value="fsc">FSc / Intermediate</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 20px; color: var(--primary);"><i class="fa-solid fa-credit-card"></i> 2. Select Payment Plan</h3>
+                <div class="form-group">
+                    <label>Package Tier</label>
+                    <select id="packageSelect">
+                        <option value="4500">Single Subject - PKR 4,500/mo</option>
+                        <option value="12000">3-Subject Bundle (Save 10%) - PKR 12,000/mo</option>
+                        <option value="20000">Full Academic Session - PKR 20,000/one-time</option>
+                    </select>
+                </div>
+                
+                <label style="font-weight: 600; font-size: 14px;">Select Payment Method</label>
+                <div class="payment-methods">
+                    <div class="method-box active"><i class="fa-solid fa-wallet"></i> EasyPaisa</div>
+                    <div class="method-box"><i class="fa-solid fa-mobile-screen"></i> JazzCash</div>
+                    <div class="method-box"><i class="fa-solid fa-building-columns"></i> Bank / Card</div>
+                </div>
+
+                <div style="margin-top: 30px; background: #FFF9E6; padding: 15px; border-radius: 8px; border-left: 4px solid #F59E0B;">
+                    <p style="font-size: 13px; color: #B45309;"><i class="fa-solid fa-shield-halved"></i> <strong>Parent Protection Guarantee:</strong> 100% full refund within 3 days if you aren't completely satisfied with the first classes.</p>
+                </div>
+
+                <button class="submit-btn" type="submit">Proceed to Secure Payment</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 30px; background: var(--primary); color: var(--white); font-size: 14px;">
+        &copy; 2026 Apex Online Academy Pakistan. Built for modern, stress-free education.
+    </footer>
+
+</body>
+</html>
